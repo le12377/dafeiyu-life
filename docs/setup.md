@@ -431,6 +431,11 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 |---|---|---|
 | 部署时 **403** | 加速镜像站跳转被拦截 | 点重试；还不行就**关掉一键加速**再部署一次 |
 | 后台**连不上** | 反向 WebSocket 地址有问题 | 查三样：冒号是不是打成**中文冒号**、末尾有没有**漏斜杠**、两边的 **token 是否一致** |
+| NapCat 频繁 **`[KickedOffLine]`** | 空间插件频繁取 Cookie 或代理 IP 跳变 | 不用空间建议禁用，或设 `cookie_ttl: 21600`、`read_prob: 0`；代理对 `QQ.exe`/`qq.com`/`127.0.0.1` 走 `DIRECT`；心跳设 `30000` |
+
+**无显卡 / 想快速体验云端生图与语音（可选）**
+
+不想在本机下载 15+ GB 生图与语音模型时，可将 [`config/astrbot/mcp_server.agensi.example.json`](../config/astrbot/mcp_server.agensi.example.json) 合并进 AstrBot 的 `mcp_server.json`，通过 `mcp-remote` 接入 Agensi 托管工具（FLUX、GPT Image、Nano Banana、ElevenLabs、MiniMax 等）。
 
 **花销**
 

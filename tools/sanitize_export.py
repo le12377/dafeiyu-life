@@ -152,8 +152,8 @@ def scrub_text(s):
     for path, alias in PATH_MAP:
         s = s.replace(path.replace('\\', '\\\\'), alias)
         s = s.replace(path, alias)
-    s = re.sub(r'[A-Za-z]:\\\\\\\\[\w\\\\.\-() ]+', '<REDACTED:abs-path>', s)
-    s = re.sub(r'[A-Za-z]:\\[\w\\. \-()]+', '<REDACTED:abs-path>', s)
+    s = re.sub(r'(?<![A-Za-z])[A-Za-z]:\\\\\\\\[\w\\\\.\-() ]+', '<REDACTED:abs-path>', s)
+    s = re.sub(r'(?<![A-Za-z])[A-Za-z]:\\[\w\\. \-()]+', '<REDACTED:abs-path>', s)
     # 作者名匿名（本机用户名不出现在插件元数据里）
     _uname = os.environ.get('USERNAME', '')
     if _uname:

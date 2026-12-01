@@ -80,8 +80,8 @@ pause
   "name": "astrbot",
   "url": "ws://127.0.0.1:6199/ws",
   "token": "<与 AstrBot 里填的一样>",
-  "heartbeatInterval": 1000,
-  "reconnectInterval": 1000
+  "heartbeatInterval": 30000,
+  "reconnectInterval": 5000
 }
 ```
 
@@ -94,6 +94,7 @@ pause
 3. **两边 token 不一致** —— 一边改了另一边忘了。
 4. **端口被占** —— 检查 `Get-NetTCPConnection -LocalPort 6199`。
 5. **登录数据没刷新** —— 换号后要清 `napcat` 缓存目录重扫一次。
+6. **频繁 `[KickedOffLine]`（登录已失效）** —— 三个常见原因：① `astrbot_plugin_qzone` 默认 `cookie_ttl: 600`（10 分钟）频繁拉取 `user.qzone.qq.com` Cookie 触发风控，不用时建议禁用，或把 `cookie_ttl` 调到 `21600`（6 小时）并将 `trigger.read_prob` 设为 `0`；② 若开了代理软件（如 Clash），务必把 `127.0.0.1`、`QQ.exe` 和 `qq.com` 设为直连（`DIRECT`），避免小号走跳变节点 IP；③ OneBot 反向 WS 建议设 `heartInterval: 30000`、`reconnectInterval: 5000`，同时把 Windows 电源休眠设为「从不」。
 
 ## 验证连接
 

@@ -85,8 +85,8 @@
             "messagePostFormat": "array",
             "token": "<REDACTED:token len=15>",
             "debug": false,
-            "heartInterval": 1000,
-            "reconnectInterval": 1000,
+            "heartInterval": 30000,
+            "reconnectInterval": 5000,
             "verifyCertificate": true
           }
         ],

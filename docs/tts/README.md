@@ -106,9 +106,9 @@ Breeze 这类流式 TTS 有两个通病，本机用两个自写插件补掉了�
 
 ### 3. 大语音把连接撑爆
 
-3MB 以上的语音，AstrBot 默认会转成 base64 走反向 WS 发送。转完 60MB 左右，超过 NapCat 反向 WS 的 50MB 上限，直接断开。
+AstrBot 的 `aiocqhttp` 适配器会把 `Record` 语音统一转成未压缩 WAV 再做 base64 编码（`Record.convert_to_base64(target_format="wav")`）。因此 3MB 以上的压缩音频（例如一首 4 分半的歌）会先膨胀成约 48MB WAV、再编码为约 64MB base64，超过 NapCat 反向 WS 硬编码的 50MB `maxPayload` 上限，导致直接断线。
 
-**修法**：`astrbot_plugin_local_media_uri` 改成走本地文件路径发送，不再 base64。
+**修法**：`astrbot_plugin_local_media_uri` 在源文件大于 3MB 时改走本地 `file://` URI 发送，不再走 base64，WS 帧大小从 60MB+ 降到几 KB。
 
 ## 频率控制
 

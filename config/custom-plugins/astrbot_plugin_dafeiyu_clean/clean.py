@@ -18,7 +18,7 @@ _PATTERNS = [
     re.compile(r"<｜tool▁calls▁begin｜>.*?(?:<｜tool▁calls▁end｜>|$)", re.S),
     re.compile(r"<｜[^｜>\n]*▁[^｜>\n]*｜>"),
     re.compile(r"<\s*tool_call\s*>.*?(?:<\s*/\s*tool_call\s*>|$)", re.S | re.I),
-    re.compile(r"User I<REDACTED:abs-path>*\d+\s*,\s*Nickname:[^\n<]*"),
+    re.compile(r"User ID:\s*\d+\s*,\s*Nickname:[^\n<]*"),
 ]
 _HINT = re.compile(r"system_reminder|DSML|tool▁|tool_call|User ID:", re.I)
 

@@ -4,7 +4,7 @@
 
 Corresponding tutorial: [《想给大肥鱼完整的一生？DeepSeek 接入 QQ 零基础教程，让她记住你》](https://www.bilibili.com/video/BV1ZSnU6REuC) · 泽轩604 · 20:18
 
-This document covers **only the video's original flow**, in the order of its ten chapters. Anything the video didn't cover — parts added later — is in [../README.md-en](../README.md-en).
+This document covers **only the video's original flow**, in the order of its ten chapters. Anything the video didn't cover — parts added later — is in [../README.md-EN](../README.md-EN).
 
 Each section follows the same format:
 
@@ -106,7 +106,7 @@ Doubao voice billing: charged by duration; each voice message is two or three se
 | Item | Value |
 |---|---|
 | DeepSeek key | Redacted; the endpoint is uniformly written as `<YOUR_API_BASE>` in the configs — replace it with your own |
-| Voice | **Doubao wasn't used**; replaced with local Breeze-TTS-2 — a choice outside the video, see [../README.md-en](../README.md-en) |
+| Voice | **Doubao wasn't used**; replaced with local Breeze-TTS-2 — a choice outside the video, see [../README.md-EN](../README.md-EN) |
 | Extra providers | nvidia / openai / anthropic also configured as backups |
 
 ---
@@ -171,7 +171,7 @@ The adapter is just named "大肥鱼", and session IDs look like `大肥鱼:Frie
 | `anthropic/claude-opus-5.5` | Chat | 11 |
 | `nvidia/nvidia/nemotron-3.5-super-vl-120b-a12b` | Chat + vision | 2 |
 | `大肥鱼记忆-本机` | Embedding | For memory, see Chapter 9 |
-| `大肥鱼语音-Breeze` | TTS | For voice, see [../README.md-en](../README.md-en) |
+| `大肥鱼语音-Breeze` | TTS | For voice, see [../README.md-EN](../README.md-EN) |
 
 The video only teaches "one DeepSeek provider". This machine added three backup routes — nvidia / gpt / claude — and handed the Agent main loop to nemotron on its own. That part is outside the video; see the README.
 
@@ -459,6 +459,6 @@ The video's ten chapters end here. It stops at "can chat, can remember, has stic
 
 This machine later added quite a few things on top — local voice replaced Doubao, local image generation was added, 5 patch plugins were written, the sticker packs grew to 763 images, and the persona was rewritten from the config-pack version into 3,431 characters. **None of that is in the video** — it's all in:
 
-👉 [../README.md-en](../README.md-en)
+👉 [../README.md-EN](../README.md-EN)
 
 Install details (the full commands, parameters, and pitfalls for each step) are in [install/README.md](install/README.md).

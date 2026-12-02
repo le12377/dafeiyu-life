@@ -125,7 +125,7 @@ The two nvidia models above (nemotron-3-ultra-550b for text, nemotron-3.5-super-
 **Step 2: Generate an API key**
 
 1. Once logged in, open build.nvidia.com/settings/api-keys (or click "Generate API Key" on any model page — same place)
-2. Click "Generate API Key" → give it a name (for example "Dafeiyu")
+2. Click "Generate API Key" → give it a name (for example "Dafeiyu") → set the expiration to **Never**, or the key will stop working when it expires
 3. Click "Copy Key" and paste it into Notepad right away
 4. The key starts with `nvapi-` and is **only shown in full once** — close the page and it is gone
 5. Same rule as the DeepSeek key: it is an access card, anyone holding it can spend your quota, **never send it to anyone**

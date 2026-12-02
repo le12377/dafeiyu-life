@@ -123,7 +123,7 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 **第二步：生成 API key**
 
 1. 登录后打开 build.nvidia.com/settings/api-keys（或者在任意模型页点「Generate API Key」，同一个地方）
-2. 点「Generate API Key」→ 起个名字（比如「大肥鱼」）
+2. 点「Generate API Key」→ 起个名字（比如「大肥鱼」）→ 有效期选 **Never（永不过期）**，不然 key 到期大肥鱼就断粮了
 3. 生成后点「Copy Key」→ 立刻粘到记事本存好
 4. 这串字符以 `nvapi-` 开头，**只会完整出现一次**，关掉页面就再也看不到了
 5. 和 DeepSeek 的 key 一样：这就是一张门禁卡，别人拿到就能花你的额度，**千万不要发给任何人**

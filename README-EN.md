@@ -32,7 +32,7 @@ The repo holds three things: redacted configs you can copy as-is, install record
 
 | What you want | Where to go |
 |---|---|
-| Follow the video and install from scratch | [docs/setup.md-EN](docs/setup.md-EN), written to follow the video's ten chapters |
+| Follow the video and install from scratch | [docs/setup-EN.md](docs/setup-EN.md), written to follow the video's ten chapters |
 | See the commands and pitfalls for each step | [docs/install/README.md](docs/install/README.md) |
 | Only see what the video didn't cover | Keep reading below |
 | Copy the configs directly | [config/](config/) |
@@ -373,7 +373,7 @@ Without local image generation and voice, AstrBot + NapCat on their own are very
 
 | What you want | See |
 |---|---|
-| **Follow the video through** | [docs/setup.md-EN](docs/setup.md-EN) |
+| **Follow the video through** | [docs/setup-EN.md](docs/setup-EN.md) |
 | Install AstrBot / the three components / an instance | [docs/install/astrbot.md](docs/install/astrbot.md) |
 | Install NapCat / connect QQ | [docs/install/napcat.md](docs/install/napcat.md) |
 | Install local voice | [docs/install/tts.md](docs/install/tts.md) |

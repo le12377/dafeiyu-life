@@ -43,6 +43,7 @@
 - **DeepSeek**：开放平台账号 → 控制台 → 充值一点 → 左侧「API keys」→ 创建。key 只完整出现一次，复制好保存。API key 就像门禁卡，别人拿到就能花你的余额，**千万不要发给任何人**。
 - **豆包语音**（视频原流程）：火山引擎豆包语音控制台拿 app id 和 access token。注意：**火山方舟的 API key 用不了**，别拿错。
 - **本机实际**：没用豆包，换成本机 Breeze-TTS-2（见 `voice-tts.md`）。另配了 nvidia / openai / anthropic 三个供应商做备用。
+- **NVIDIA 免费 key（可选）**：build.nvidia.com 注册账号 → settings/api-keys 生成 key（`nvapi-` 开头，有效期选 Never 永不过期，只出现一次，存好别发人）→ AstrBot 后台「模型供应商」新增 OpenAI 兼容供应商，接入地址 `https://integrate.api.nvidia.com/v1`，模型填 `nvidia/nemotron-3-ultra-550b-a55b`（对话）和 `nvidia/nemotron-3.5-super-vl-120b-a12b`（对话+视觉）。免费额度：每分钟 40 次、每天 10,000 次。实测 2026-12-02：两个模型都通；视觉模型先推理再回答，`max_tokens` 给 1024。
 
 ## 第 4 章 · 建机器人
 

@@ -8,7 +8,7 @@ Open-source skill by le12377 — source repo: https://github.com/le12377/dafeiyu
 
 A complete, verified replication package for "Dafeiyu": an AstrBot + NapCat QQ bot that lived on a Windows PC for 12 days (2026-10-29 → 2026-11-11), with:
 
-- **Brain:** DeepSeek (`deepseek-v4.1-flash`), backup providers included
+- **Brain:** DeepSeek (`deepseek-v4.1-flash`), backup providers included (nvidia runs on NVIDIA's free API)
 - **Memory:** LivingMemory 2.8.2 + Ollama `bge-m3` embeddings — 79 long-term memories, dual-route retrieval, daily consolidation, archive-instead-of-delete
 - **Voice:** Breeze-TTS-2 local TTS with a cloned voice — 329 voice messages
 - **Hands:** local ComfyUI (MOSS-Image) — 54 selfies, ~70–80 s each

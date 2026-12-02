@@ -11,7 +11,7 @@ QQ 小号 <BOT_QQ>（NapCat 9.9.33-52230，OneBot v11）
 AstrBot 4.29.4（Python 3.12.16）
         │
         ├─ 大脑    deepseek-v4.1-flash（主用）
-        │          nvidia nemotron-3-ultra-550b（Agent 主循环）
+        │          nvidia nemotron-3-ultra-550b（Agent 主循环，免费 API）
         │          gpt-6.1-sol / claude-opus-5.5（备用）
         ├─ 记性    LivingMemory 2.8.2 + Ollama bge-m3（本机 11434，1024 维）
         ├─ 嗓子    Breeze-TTS-2（本机 8137，音色 dafeiyu）

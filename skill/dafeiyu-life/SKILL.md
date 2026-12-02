@@ -27,7 +27,7 @@ Everything in this setup (AstrBot, NapCat, DeepSeek brain, LivingMemory, persona
 
 1. **Always-on host (Windows 10/11 x64 OR Linux x64 with Docker + Docker Compose v2).** The bot goes offline when the machine sleeps. ~20 GB free disk for core + Option A (Cloud), or ~35 GB with all Option B local models. **8 GB+ VRAM is only required for Option B (local ComfyUI)** — Option A needs no GPU.
 2. **A spare QQ account for the bot** (never the user's main account), plus the owner's QQ number.
-3. **A DeepSeek API key** (platform.deepseek.com) with a small balance. Backup providers are optional (`config-templates/provider_sources.example.json` includes nvidia / openai / anthropic slots).
+3. **A DeepSeek API key** (platform.deepseek.com) with a small balance. Backup providers are optional (`config-templates/provider_sources.example.json` includes nvidia / openai / anthropic slots). The nvidia backup can run on NVIDIA's free API — get a key at build.nvidia.com (no card, set expiration to Never); free tier is 40 requests/minute, 10,000/day.
 4. **Ports free on host:** 6185 (AstrBot dashboard), 6199 (reverse WebSocket), 11434 (Ollama embeddings), 6099 (NapCat WebUI on Linux Docker), plus 8137 (TTS) and 8188 (ComfyUI) if using Option B local models, and 27124 (Obsidian REST, optional).
 
 ## Steps
@@ -64,7 +64,7 @@ Everything in this setup (AstrBot, NapCat, DeepSeek brain, LivingMemory, persona
 
 ### 4. Add model providers
 
-In the AstrBot dashboard (`127.0.0.1:6185`), add a DeepSeek provider (OpenAI-compatible). Put the real key in the dashboard only — never in a file. The redacted shape is in `config-templates/provider_sources.example.json`. Optional: add backup providers (nvidia / openai / anthropic). Main model used here: `deepseek-v4.1-flash`; agent loop: `nvidia nemotron-3-ultra-550b`.
+In the AstrBot dashboard (`127.0.0.1:6185`), add a DeepSeek provider (OpenAI-compatible). Put the real key in the dashboard only — never in a file. The redacted shape is in `config-templates/provider_sources.example.json`. Optional: add backup providers (nvidia / openai / anthropic). Main model used here: `deepseek-v4.1-flash`; agent loop: `nvidia nemotron-3-ultra-550b`. For the nvidia provider, use endpoint `https://integrate.api.nvidia.com/v1` with the free key, models `nvidia/nemotron-3-ultra-550b-a55b` (chat) and `nvidia/nemotron-3.5-super-vl-120b-a12b` (chat + vision); the vision model reasons before answering, so give `max_tokens` 1024 (verified 2026-12-02).
 
 ### 5. Create the bot and bind the platform
 

@@ -77,6 +77,8 @@ AstrBot 4.29.4（Python 3.12.16）
 
 端口、路径、版本全表 → [config/environment/runtime.json](config/environment/runtime.json)
 
+大脑里两个 nvidia 模型走的是 NVIDIA 免费 API（全年免费，每分钟 40 次、每天 10,000 次），是她的免费白饭。申请 key 与验证的方法见 [docs/setup.md](docs/setup.md) 第 3 章、第 5 章。
+
 ## 十二天里发生了什么
 
 | 日期 | 主人说 | 访客说 | 她回 | 写进记忆 | LLM 调用 | 输出 token | 画图 | 语音 | 当天最多的心情 |

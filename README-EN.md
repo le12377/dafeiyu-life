@@ -79,6 +79,8 @@ AstrBot 4.29.4 (Python 3.12.16)
 
 Full table of ports, paths, and versions → [config/environment/runtime.json](config/environment/runtime.json)
 
+The two nvidia models in her brain run on the free NVIDIA API (free all year, 40 requests per minute, 10,000 per day) — her free staple. See [docs/setup-EN.md](docs/setup-EN.md) Chapters 3 and 5 for how to get a key and verify it.
+
 ## What Happened Over the Twelve Days
 
 | Date | Owner said | Visitors said | She replied | Written to memory | LLM calls | Output tokens | Images drawn | Voice messages | Most common mood that day |

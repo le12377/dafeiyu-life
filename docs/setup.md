@@ -107,6 +107,47 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 | 语音 | **没用豆包**，换成本机 Breeze-TTS-2 —— 这是视频之外的选择，见 [../README.md](../README.md) |
 | 额外接入 | 另配了 nvidia / openai / anthropic 三个供应商做备用 |
 
+**再加一个免费的 NVIDIA key（可选）：**
+
+上面两个 nvidia 模型（nemotron-3-ultra-550b 文本、nemotron-3.5-super-vl-120b 视觉）走的是 NVIDIA 官方托管的免费 API，全年免费，不用绑卡。分四步：
+
+**第一步：注册账号**
+
+1. 浏览器打开 build.nvidia.com
+2. 点右上角「Sign In」（没账号就点「Create an Account」）
+3. 填邮箱 → 设密码 → 注册，这一步就加入了 NVIDIA Developer Program（免费）
+4. 去邮箱点验证链接
+5. 如果页面让手机验证：填手机号 → 收短信验证码 → 填进去；没收到别反复重发，等一会儿再试
+6. 全程不用绑卡、不用身份证
+
+**第二步：生成 API key**
+
+1. 登录后打开 build.nvidia.com/settings/api-keys（或者在任意模型页点「Generate API Key」，同一个地方）
+2. 点「Generate API Key」→ 起个名字（比如「大肥鱼」）→ 有效期选 **Never（永不过期）**，不然 key 到期大肥鱼就断粮了
+3. 生成后点「Copy Key」→ 立刻粘到记事本存好
+4. 这串字符以 `nvapi-` 开头，**只会完整出现一次**，关掉页面就再也看不到了
+5. 和 DeepSeek 的 key 一样：这就是一张门禁卡，别人拿到就能花你的额度，**千万不要发给任何人**
+
+**第三步：配进 AstrBot**
+
+1. 进 AstrBot 后台 → 左侧点「模型供应商」→ 进「对话」
+2. 点「新增供应商」→ 选 OpenAI 兼容类型（`openai_chat_completion`）
+3. 接入地址填 `https://integrate.api.nvidia.com/v1`
+4. API key 那一栏粘贴记事本里那串 `nvapi-` 开头的 key
+5. ⚠️ **填完 key 一定要先点顶部的「保存配置」**
+6. 再点「获取模型列表」，列表里会有 `nvidia/nemotron-3-ultra-550b-a55b` 和 `nvidia/nemotron-3.5-super-vl-120b-a12b`
+7. 对话模型选 `nvidia/nemotron-3-ultra-550b-a55b` → 点保存
+8. 再去「配置文件」→ 点开 AI 里的「模型」→ 把**对话模型**切成 ultra-550b，**图片转述模型**切成 super-vl-120b → 点右下角那个**软盘小图标**保存
+
+**第四步：验证一下**
+
+1. 先看列表：命令行跑 `curl https://integrate.api.nvidia.com/v1/models -H "Authorization: Bearer $NVIDIA_API_KEY"`，返回 30 个模型，两个都在就是通了
+2. 再真聊一句：文本模型一句话问答，实测花了 61 个 token
+3. 再发一张图：视觉模型看大肥鱼自拍，描述准确
+4. 注意视觉模型会先推理再回答，`max_tokens` 给少了会被推理吃光——实测 200 不够出字，1024 才正常回话
+
+免费额度（官方公布）：每分钟 40 次、每天 10,000 次。
+
 ---
 
 ## 第 4 章 · 建机器人
@@ -172,6 +213,8 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 | `大肥鱼语音-Breeze` | TTS | 语音用，见 [../README.md](../README.md) |
 
 视频只教了「一个 DeepSeek 供应商」。本机多配了 nvidia / gpt / claude 三条备用路线，Agent 主循环还单独交给了 nemotron —— 这部分是视频之外，见 README。
+
+上面两个 nvidia 模型的 key 是免费的 NVIDIA API（申请见第 3 章新增小节）。2026-12-02 实测：两个模型都通；对话模型是 ultra-550b，图片转述模型是 super-vl-120b；视觉模型先推理再回答，`max_tokens` 建议给 1024。
 
 ---
 

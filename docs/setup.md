@@ -107,6 +107,17 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 | 语音 | **没用豆包**，换成本机 Breeze-TTS-2 —— 这是视频之外的选择，见 [../README.md](../README.md) |
 | 额外接入 | 另配了 nvidia / openai / anthropic 三个供应商做备用 |
 
+**再加一个免费的 NVIDIA key（可选）：**
+
+上面两个 nvidia 模型（nemotron-3-ultra-550b 文本、nemotron-3.5-super-vl-120b 视觉）走的是 NVIDIA 官方托管的免费 API，全年免费，不用绑卡：
+
+1. 注册 NVIDIA Developer Program 账号（build.nvidia.com）
+2. 在 build.nvidia.com/settings 生成 API key，格式是 `nvapi-` 开头的一串字符
+3. AstrBot 后台「模型供应商」→ 新增供应商 → 选 OpenAI 兼容（`openai_chat_completion`）→ 接入地址填 `https://integrate.api.nvidia.com/v1` → API key 粘贴上面那串
+4. 模型分别填 `nvidia/nemotron-3-ultra-550b-a55b`（对话）和 `nvidia/nemotron-3.5-super-vl-120b-a12b`（对话+视觉）
+
+免费额度（官方公布）：每分钟 40 次、每天 10,000 次。实测 2026-12-02：`GET /v1/models` 返回 30 个模型，两个都在；文本模型一句话问答花了 61 个 token；视觉模型看大肥鱼自拍，描述准确。注意视觉模型会先推理再回答，`max_tokens` 给少了会被推理吃光——实测 200 不够出字，1024 才正常回话。
+
 ---
 
 ## 第 4 章 · 建机器人
@@ -172,6 +183,8 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 | `大肥鱼语音-Breeze` | TTS | 语音用，见 [../README.md](../README.md) |
 
 视频只教了「一个 DeepSeek 供应商」。本机多配了 nvidia / gpt / claude 三条备用路线，Agent 主循环还单独交给了 nemotron —— 这部分是视频之外，见 README。
+
+上面两个 nvidia 模型的 key 是免费的 NVIDIA API（申请见第 3 章新增小节）。2026-12-02 实测：两个模型都通；视觉模型先推理再回答，`max_tokens` 建议给 1024。
 
 ---
 

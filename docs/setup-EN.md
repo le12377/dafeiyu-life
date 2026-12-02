@@ -109,6 +109,17 @@ Doubao voice billing: charged by duration; each voice message is two or three se
 | Voice | **Doubao wasn't used**; replaced with local Breeze-TTS-2 — a choice outside the video, see [../README-EN.md](../README-EN.md) |
 | Extra providers | nvidia / openai / anthropic also configured as backups |
 
+**Adding a free NVIDIA key (optional):**
+
+The two nvidia models above (nemotron-3-ultra-550b for text, nemotron-3.5-super-vl-120b for vision) run on NVIDIA's officially hosted free API — free all year, no card required:
+
+1. Register an NVIDIA Developer Program account (build.nvidia.com)
+2. Generate an API key at build.nvidia.com/settings — it starts with `nvapi-`
+3. In the AstrBot backend, go to "Model Providers" → add a provider → pick the OpenAI-compatible type (`openai_chat_completion`) → set the endpoint to `https://integrate.api.nvidia.com/v1` → paste the key above
+4. Fill in the models as `nvidia/nemotron-3-ultra-550b-a55b` (chat) and `nvidia/nemotron-3.5-super-vl-120b-a12b` (chat + vision)
+
+Free quota (as published): 40 requests per minute, 10,000 per day. Verified 2026-12-02: `GET /v1/models` returned 30 models, including both; a one-sentence question to the text model cost 61 tokens; the vision model described Dafeiyu's selfie accurately. Note that the vision model reasons before answering, so a small `max_tokens` gets eaten by reasoning — 200 was not enough to produce a word, 1024 worked.
+
 ---
 
 ## Chapter 4 · Creating the Bot
@@ -174,6 +185,8 @@ The adapter is just named "大肥鱼", and session IDs look like `大肥鱼:Frie
 | `大肥鱼语音-Breeze` | TTS | For voice, see [../README-EN.md](../README-EN.md) |
 
 The video only teaches "one DeepSeek provider". This machine added three backup routes — nvidia / gpt / claude — and handed the Agent main loop to nemotron on its own. That part is outside the video; see the README.
+
+The two nvidia models above use the free NVIDIA API (see the new section in Chapter 3 for the key). Verified 2026-12-02: both models work; the vision model reasons before answering, so give `max_tokens` 1024.
 
 ---
 

@@ -111,14 +111,44 @@ Doubao voice billing: charged by duration; each voice message is two or three se
 
 **Adding a free NVIDIA key (optional):**
 
-The two nvidia models above (nemotron-3-ultra-550b for text, nemotron-3.5-super-vl-120b for vision) run on NVIDIA's officially hosted free API — free all year, no card required:
+The two nvidia models above (nemotron-3-ultra-550b for text, nemotron-3.5-super-vl-120b for vision) run on NVIDIA's officially hosted free API — free all year, no card required. Four steps:
 
-1. Register an NVIDIA Developer Program account (build.nvidia.com)
-2. Generate an API key at build.nvidia.com/settings — it starts with `nvapi-`
-3. In the AstrBot backend, go to "Model Providers" → add a provider → pick the OpenAI-compatible type (`openai_chat_completion`) → set the endpoint to `https://integrate.api.nvidia.com/v1` → paste the key above
-4. Fill in the models as `nvidia/nemotron-3-ultra-550b-a55b` (chat) and `nvidia/nemotron-3.5-super-vl-120b-a12b` (chat + vision)
+**Step 1: Create an account**
 
-Free quota (as published): 40 requests per minute, 10,000 per day. Verified 2026-12-02: `GET /v1/models` returned 30 models, including both; a one-sentence question to the text model cost 61 tokens; the vision model described Dafeiyu's selfie accurately. Note that the vision model reasons before answering, so a small `max_tokens` gets eaten by reasoning — 200 was not enough to produce a word, 1024 worked.
+1. Open build.nvidia.com in your browser
+2. Click "Sign In" at the top right (or "Create an Account" if you don't have one)
+3. Enter your email → set a password → sign up, which also joins the NVIDIA Developer Program (free)
+4. Click the verification link in your email
+5. If the page asks for phone verification: enter your mobile number → type in the SMS code; if it never arrives, wait a while instead of resending over and over
+6. No card and no ID check anywhere in this flow
+
+**Step 2: Generate an API key**
+
+1. Once logged in, open build.nvidia.com/settings/api-keys (or click "Generate API Key" on any model page — same place)
+2. Click "Generate API Key" → give it a name (for example "Dafeiyu")
+3. Click "Copy Key" and paste it into Notepad right away
+4. The key starts with `nvapi-` and is **only shown in full once** — close the page and it is gone
+5. Same rule as the DeepSeek key: it is an access card, anyone holding it can spend your quota, **never send it to anyone**
+
+**Step 3: Add it to AstrBot**
+
+1. Open the AstrBot backend → on the left, click "Model Providers" → go to "Chat"
+2. Click "Add Provider" → pick the OpenAI-compatible type (`openai_chat_completion`)
+3. Set the endpoint to `https://integrate.api.nvidia.com/v1`
+4. Paste the `nvapi-` key from Notepad into the API key field
+5. ⚠️ **After filling in the key, first click "Save Config" at the top**
+6. Then click "Get Model List" — the list will include `nvidia/nemotron-3-ultra-550b-a55b` and `nvidia/nemotron-3.5-super-vl-120b-a12b`
+7. Pick `nvidia/nemotron-3-ultra-550b-a55b` as the chat model → click Save
+8. Then go to "Config File" → open "Model" under AI → switch the **chat model** to ultra-550b and the **image description model** to super-vl-120b → click the little **floppy-disk icon** in the bottom right to save
+
+**Step 4: Verify it works**
+
+1. First check the list: run `curl https://integrate.api.nvidia.com/v1/models -H "Authorization: Bearer $NVIDIA_API_KEY"` — 30 models come back, both of them in it, and the key works
+2. Then ask one question: the text model answered a one-sentence question, costing 61 tokens
+3. Then send a picture: the vision model described Dafeiyu's selfie accurately
+4. Note that the vision model reasons before answering, so a small `max_tokens` gets eaten by reasoning — 200 was not enough to produce a word, 1024 worked
+
+Free quota (as published): 40 requests per minute, 10,000 per day.
 
 ---
 
@@ -186,7 +216,7 @@ The adapter is just named "大肥鱼", and session IDs look like `大肥鱼:Frie
 
 The video only teaches "one DeepSeek provider". This machine added three backup routes — nvidia / gpt / claude — and handed the Agent main loop to nemotron on its own. That part is outside the video; see the README.
 
-The two nvidia models above use the free NVIDIA API (see the new section in Chapter 3 for the key). Verified 2026-12-02: both models work; the vision model reasons before answering, so give `max_tokens` 1024.
+The two nvidia models above use the free NVIDIA API (see the new section in Chapter 3 for the key). Verified 2026-12-02: both models work; the chat model is ultra-550b and the image description model is super-vl-120b; the vision model reasons before answering, so give `max_tokens` 1024.
 
 ---
 

@@ -1,4 +1,6 @@
 > English translation of [README.md](README.md) · [中文版](README.md)
+>
+> **Quick start (5 minutes):** ① AstrBot → ② NapCat → ③ add a model key (DeepSeek, or NVIDIA's free API) → ④ copy `config/` and replace every `<...>` placeholder. Full steps: [docs/setup-EN.md](docs/setup-EN.md) · Ready-made skill package: [skill/dafeiyu-life](skill/dafeiyu-life)
 
 <div align="center">
 

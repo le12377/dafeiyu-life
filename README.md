@@ -1,3 +1,7 @@
+> **English:** A complete, copy-ready config archive for "Dafeiyu" — a DeepSeek-powered QQ chatbot with long-term memory, a cloned voice, and local image generation (AstrBot + NapCat). Full English version: [README-EN.md](README-EN.md)
+>
+> **5-minute start:** ① AstrBot → ② NapCat → ③ add a model key (DeepSeek, or NVIDIA's free API) → ④ copy `config/` and replace every `<...>` placeholder. Full steps: [docs/setup.md](docs/setup.md) · Ready-made skill package: [skill/dafeiyu-life](skill/dafeiyu-life)
+
 <div align="center">
 
 # 大肥鱼的一生

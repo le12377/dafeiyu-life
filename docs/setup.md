@@ -47,6 +47,8 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 
 ## 第 2 章 · 装登 QQ 的工具（NapCat）
 
+> ⚠️ **2026-12-05 注：NapCat 官方发布页已无可下载的安装包（Release 已清空），按下面视频流程已装不下来。新用户请直接用一键启动包（LLBot，见 [README 顶部](../README.md) / [v1.4 发布页](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)）；本章其余内容保留为视频原流程 + 本机实际的记录（本机仍在用 NapCat.52230.Shell）。**
+
 **视频原流程**
 
 1. 搜索框搜 `napcat` → 进发布页
@@ -219,6 +221,8 @@ $env:ASTRBOT_DASHBOARD_INITIAL_PASSWORD = "新密码"
 ---
 
 ## 第 6 章 · 连起来（登录小号 + 打通）
+
+> 新用户先按第 2 章的注用一键启动包（LLBot）装好 QQ 协议端再往下走；下面是视频的 NapCat 流程 + 本机实际。
 
 **视频原流程**
 

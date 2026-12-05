@@ -2,6 +2,8 @@
 
 > **一键启动包（v1.4，推荐新手）：** 下载 [dafeiyu-life-qq-one-click-starter.zip](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-one-click-starter.zip)，解压后双击 `start.bat`（Windows）或运行 `./start.sh`（Linux/macOS），按向导一步步选就行——自动装 AstrBot + LLBot（默认 native 模式，自动下载官方 QQ）+ 免费 NVIDIA API。发布页：[v1.4](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)
 
+> 注：NapCat 官方仓库已找不到可下载的安装包（Release 已清空），新用户请用上面的一键启动包（LLBot）；本机已有 NapCat 的仍可复用。
+
 <div align="center">
 
 # 大肥鱼的一生

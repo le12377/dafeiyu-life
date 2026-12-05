@@ -1,5 +1,7 @@
 > **5 分钟上手：** ① AstrBot → ② NapCat → ③ 加模型 key（DeepSeek，或 NVIDIA 免费 API）→ ④ 抄 `config/`，把每个 `<...>` 占位符换成自己的。完整步骤：[docs/setup.md](docs/setup.md) · 英文版：[README-EN.md](README-EN.md) · 现成 skill 包：[skill/dafeiyu-life](skill/dafeiyu-life)
 
+> **一键启动包（v1.4，推荐新手）：** 下载 [dafeiyu-life-qq-one-click-starter.zip](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-one-click-starter.zip)，解压后双击 `start.bat`（Windows）或运行 `./start.sh`（Linux/macOS），按向导一步步选就行——自动装 AstrBot + LLBot（默认 native 模式，自动下载官方 QQ）+ 免费 NVIDIA API。发布页：[v1.4](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)
+
 <div align="center">
 
 # 大肥鱼的一生

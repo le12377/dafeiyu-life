@@ -1,5 +1,7 @@
 # NapCat 配置
 
+> ⚠️ **2026-12-05 注：本页记录的是本机已有 NapCat 安装（NapCat.52230.Shell）的配置；NapCat 官方发布页已无可下载的安装包，新用户请用一键启动包（LLBot，见 [README 顶部](../../README.md) / [v1.4 发布页](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)）。**
+
 NapCat 负责把 QQ 小号变成 OneBot v11 接口。本机用的是 `NapCat.52230.Shell` 一键包，内置 QQ 9.9.33-52230。
 
 ## 文件位置

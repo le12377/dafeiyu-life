@@ -1,4 +1,8 @@
-> **5 分钟上手：** ① AstrBot → ② NapCat → ③ 加模型 key（DeepSeek，或 NVIDIA 免费 API）→ ④ 抄 `config/`，把每个 `<...>` 占位符换成自己的。完整步骤：[docs/setup.md](docs/setup.md) · 英文版：[README-EN.md](README-EN.md) · 现成 skill 包：[skill/dafeiyu-life](skill/dafeiyu-life)
+> **5 分钟上手：** ① AstrBot → ② LLBot（QQ 协议端）→ ③ 加模型 key（DeepSeek，或 NVIDIA 免费 API）→ ④ 抄 `config/`，把每个 `<...>` 占位符换成自己的。完整步骤：[docs/setup.md](docs/setup.md) · 英文版：[README-EN.md](README-EN.md) · 现成 skill 包：[skill/dafeiyu-life](skill/dafeiyu-life)
+
+> **一键启动包（v1.4，推荐新手）：** 下载 [dafeiyu-life-qq-one-click-starter.zip](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-one-click-starter.zip)，解压后双击 `start.bat`（Windows）或运行 `./start.sh`（Linux/macOS），按向导一步步选就行——自动装 AstrBot + LLBot（默认 native 模式，自动下载官方 QQ）+ 免费 NVIDIA API。发布页：[v1.4](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)
+
+> 注：NapCat 官方仓库已找不到可下载的安装包（Release 已清空），新用户请用上面的一键启动包（LLBot）；本机已有 NapCat 的仍可复用。
 
 <div align="center">
 
@@ -345,7 +349,7 @@ Ollama 只负责算向量这一步，和 AstrBot、NapCat、ComfyUI 一样属于
 装配顺序：
 
 ```
-① AstrBot → ② NapCat → ③ 接上模型      到这一步，能在 QQ 里聊天
+① AstrBot → ② LLBot → ③ 接上模型      到这一步，能在 QQ 里聊天
 ④ Breeze TTS                            有声音
 ⑤ ComfyUI                               能画图
 ⑥ Ollama + bge-m3（可选）               记忆能按语义检索

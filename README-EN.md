@@ -1,6 +1,10 @@
 > English translation of [README.md](README.md) · [中文版](README.md)
 >
-> **Quick start (5 minutes):** ① AstrBot → ② NapCat → ③ add a model key (DeepSeek, or NVIDIA's free API) → ④ copy `config/` and replace every `<...>` placeholder. Full steps: [docs/setup-EN.md](docs/setup-EN.md) · Ready-made skill package: [skill/dafeiyu-life](skill/dafeiyu-life)
+> **Quick start (5 minutes):** ① AstrBot → ② LLBot (QQ adapter) → ③ add a model key (DeepSeek, or NVIDIA's free API) → ④ copy `config/` and replace every `<...>` placeholder. Full steps: [docs/setup-EN.md](docs/setup-EN.md) · Ready-made skill package: [skill/dafeiyu-life](skill/dafeiyu-life)
+>
+> **One-click starter (v1.4, recommended for new users):** Download [dafeiyu-life-qq-one-click-starter.zip](https://github.com/le12377/dafeiyu-life-qq/releases/download/v1.4/dafeiyu-life-qq-one-click-starter.zip), unzip, double-click `start.bat` (Windows) or run `./start.sh` (Linux/macOS), and follow the wizard — it installs and wires AstrBot + LLBot (native mode by default, official QQ auto-download) + the free NVIDIA API. Release page: [v1.4](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)
+>
+> Note: the NapCat repo no longer has any downloadable releases, so new users should use the one-click starter above (LLBot); existing local NapCat installs can still be reused.
 
 <div align="center">
 
@@ -347,7 +351,7 @@ Writing a file just drops a Markdown file onto disk; it doesn't depend on that H
 Assembly order:
 
 ```
-① AstrBot → ② NapCat → ③ Connect a model      At this point, you can chat in QQ
+① AstrBot → ② LLBot → ③ Connect a model      At this point, you can chat in QQ
 ④ Breeze TTS                            She has a voice
 ⑤ ComfyUI                               She can draw
 ⑥ Ollama + bge-m3 (optional)            Memory can be searched by meaning

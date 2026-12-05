@@ -1,12 +1,14 @@
 # 安装 NapCat
 
+> ⚠️ **2026-12-05 注：NapCat 官方发布页已无可下载的安装包（Release 已清空），新用户已无法按本页安装 NapCat，请用一键启动包（LLBot，见 [README 顶部](../../README.md) / [v1.4 发布页](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)）。本页保留为本机已有安装（NapCat.52230.Shell）的记录。**
+
 NapCat 负责把 QQ 变成 OneBot 接口。教程里说的「找带 OneKey 的 Windows 一键包」就是这个。
 
 ## 0. 官方地址
 
 | 用途 | 地址 |
 |---|---|
-| **发布页（下载在这）** | https://github.com/NapNeko/NapCatQQ/releases |
+| **发布页（原下载地址；Release 已清空，无可下载文件）** | https://github.com/NapNeko/NapCatQQ/releases |
 | 仓库主页 | https://github.com/NapNeko/NapCatQQ |
 | 使用文档 | https://napneko.github.io/guide/boot/Shell |
 | 桌面管理工具 | https://github.com/NapNeko/NapCatQQ-Desktop |

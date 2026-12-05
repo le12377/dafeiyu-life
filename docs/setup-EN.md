@@ -49,6 +49,8 @@ Full steps in [install/astrbot.md](install/astrbot.md).
 
 ## Chapter 2 · Installing the QQ Login Tool (NapCat)
 
+> ⚠️ **Note (2026-12-05): the NapCat releases page no longer has any downloadable installers (the release list is empty), so the video flow below can't be followed anymore. New users should use the one-click starter (LLBot, see the [README top](../README-EN.md) / [v1.4 release](https://github.com/le12377/dafeiyu-life-qq/releases/tag/v1.4)); the rest of this chapter is kept as a record of the original video flow and this machine's actual setup (this machine still runs NapCat.52230.Shell).**
+
 **Original video flow**
 
 1. Search for `napcat` in the search box → open the releases page
@@ -221,6 +223,8 @@ The two nvidia models above use the free NVIDIA API (see the new section in Chap
 ---
 
 ## Chapter 6 · Connecting It All (Log In the Alt Account + Link Up)
+
+> New users: install the QQ adapter with the one-click starter (LLBot, see the note in Chapter 2) before following this chapter; below is the video's NapCat flow plus this machine's actual setup.
 
 **Original video flow**
 
